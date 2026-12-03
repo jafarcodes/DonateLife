@@ -1,0 +1,46 @@
+// All 38 districts of Tamil Nadu with an approximate centre point (used for demo map markers) and real towns.
+const D = (lat, lng, towns) => ({ lat, lng, towns });
+
+export const DISTRICT_DATA = {
+  Ariyalur: D(11.14, 79.08, ['Ariyalur', 'Jayankondam', 'Udayarpalayam', 'Sendurai', 'Andimadam']),
+  Chengalpattu: D(12.69, 79.98, ['Chengalpattu', 'Tambaram', 'Maraimalai Nagar', 'Madurantakam', 'Mahabalipuram']),
+  Chennai: D(13.08, 80.27, ['Egmore', 'T. Nagar', 'Adyar', 'Anna Nagar', 'Velachery']),
+  Coimbatore: D(11.0, 76.96, ['Coimbatore', 'Pollachi', 'Mettupalayam', 'Sulur', 'Valparai']),
+  Cuddalore: D(11.75, 79.77, ['Cuddalore', 'Chidambaram', 'Virudhachalam', 'Neyveli', 'Panruti']),
+  Dharmapuri: D(12.13, 78.16, ['Dharmapuri', 'Harur', 'Palacode', 'Pennagaram', 'Pappireddipatti']),
+  Dindigul: D(10.37, 77.98, ['Dindigul', 'Palani', 'Kodaikanal', 'Oddanchatram', 'Vedasandur']),
+  Erode: D(11.34, 77.72, ['Erode', 'Gobichettipalayam', 'Bhavani', 'Perundurai', 'Sathyamangalam']),
+  Kallakurichi: D(11.74, 78.96, ['Kallakurichi', 'Chinnasalem', 'Sankarapuram', 'Ulundurpettai', 'Tirukoilur']),
+  Kancheepuram: D(12.83, 79.7, ['Kancheepuram', 'Sriperumbudur', 'Walajabad', 'Uthiramerur', 'Kundrathur']),
+  Kanniyakumari: D(8.18, 77.43, ['Nagercoil', 'Kanniyakumari', 'Marthandam', 'Thuckalay', 'Colachel']),
+  Karur: D(10.96, 78.08, ['Karur', 'Kulithalai', 'Krishnarayapuram', 'Aravakurichi', 'Pugalur']),
+  Krishnagiri: D(12.52, 78.21, ['Krishnagiri', 'Hosur', 'Denkanikottai', 'Uthangarai', 'Bargur']),
+  Madurai: D(9.93, 78.12, ['Madurai', 'Melur', 'Thirumangalam', 'Usilampatti', 'Vadipatti']),
+  Mayiladuthurai: D(11.1, 79.65, ['Mayiladuthurai', 'Sirkazhi', 'Kuthalam', 'Tharangambadi', 'Poompuhar']),
+  Nagapattinam: D(10.77, 79.84, ['Nagapattinam', 'Vedaranyam', 'Keezhvelur', 'Velankanni', 'Thirukkuvalai']),
+  Namakkal: D(11.22, 78.17, ['Namakkal', 'Rasipuram', 'Tiruchengode', 'Paramathi Velur', 'Kumarapalayam']),
+  Nilgiris: D(11.41, 76.7, ['Udhagamandalam', 'Coonoor', 'Kotagiri', 'Gudalur', 'Wellington']),
+  Perambalur: D(11.23, 78.88, ['Perambalur', 'Veppanthattai', 'Kunnam', 'Alathur', 'Labbaikudikadu']),
+  Pudukkottai: D(10.38, 78.82, ['Pudukkottai', 'Aranthangi', 'Alangudi', 'Gandarvakottai', 'Illuppur']),
+  Ramanathapuram: D(9.37, 78.83, ['Ramanathapuram', 'Rameswaram', 'Paramakudi', 'Mudukulathur', 'Kamuthi']),
+  Ranipet: D(12.93, 79.33, ['Ranipet', 'Arakkonam', 'Walajapet', 'Arcot', 'Sholinghur']),
+  Salem: D(11.66, 78.15, ['Salem', 'Attur', 'Mettur', 'Omalur', 'Edappadi']),
+  Sivaganga: D(9.85, 78.48, ['Sivaganga', 'Karaikudi', 'Devakottai', 'Manamadurai', 'Ilayangudi']),
+  Tenkasi: D(8.96, 77.31, ['Tenkasi', 'Sankarankovil', 'Courtallam', 'Puliyangudi', 'Shencottai']),
+  Thanjavur: D(10.79, 79.14, ['Thanjavur', 'Kumbakonam', 'Pattukkottai', 'Papanasam', 'Orathanadu']),
+  Theni: D(10.01, 77.48, ['Theni', 'Periyakulam', 'Bodinayakanur', 'Cumbum', 'Chinnamanur']),
+  Thoothukudi: D(8.76, 78.13, ['Thoothukudi', 'Kovilpatti', 'Tiruchendur', 'Srivaikuntam', 'Ettayapuram']),
+  Tiruchirappalli: D(10.79, 78.7, ['Tiruchirappalli', 'Srirangam', 'Lalgudi', 'Manapparai', 'Musiri']),
+  Tirunelveli: D(8.71, 77.76, ['Tirunelveli', 'Palayamkottai', 'Ambasamudram', 'Nanguneri', 'Cheranmahadevi']),
+  Tirupathur: D(12.5, 78.57, ['Tirupathur', 'Vaniyambadi', 'Ambur', 'Natrampalli', 'Jolarpet']),
+  Tiruppur: D(11.11, 77.34, ['Tiruppur', 'Avinashi', 'Palladam', 'Dharapuram', 'Udumalaipettai']),
+  Tiruvallur: D(13.14, 79.91, ['Tiruvallur', 'Ponneri', 'Tiruttani', 'Poonamallee', 'Avadi']),
+  Tiruvannamalai: D(12.23, 79.07, ['Tiruvannamalai', 'Arani', 'Cheyyar', 'Polur', 'Vandavasi']),
+  Tiruvarur: D(10.77, 79.64, ['Tiruvarur', 'Mannargudi', 'Thiruthuraipoondi', 'Nannilam', 'Kodavasal']),
+  Vellore: D(12.92, 79.13, ['Vellore', 'Katpadi', 'Gudiyatham', 'Pernambut', 'Anaicut']),
+  Viluppuram: D(11.94, 79.49, ['Viluppuram', 'Tindivanam', 'Gingee', 'Vikravandi', 'Marakkanam']),
+  Virudhunagar: D(9.58, 77.96, ['Virudhunagar', 'Sivakasi', 'Rajapalayam', 'Aruppukottai', 'Srivilliputhur']),
+};
+
+export const DISTRICTS = Object.keys(DISTRICT_DATA);
+export const districtSlug = (name) => name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');

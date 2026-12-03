@@ -1,0 +1,268 @@
+{
+  "info": {
+    "name": "DonateLife API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Register donor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Donor\",\n  \"email\": \"donor@test.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"Test1234\",\n  \"role\": \"donor\",\n  \"donor\": {\n    \"bloodGroup\": \"O+\",\n    \"city\": \"Madurai\",\n    \"district\": \"Madurai\",\n    \"state\": \"Tamil Nadu\",\n    \"consentToContact\": true\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Register seeker",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Seeker\",\n  \"email\": \"seeker@test.com\",\n  \"phone\": \"9876543211\",\n  \"password\": \"Test1234\",\n  \"role\": \"seeker\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"donor@test.com\",\n  \"password\": \"Test1234\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Me",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "List donors",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/donors?bloodGroup=O%2B&city=Madurai"
+      }
+    },
+    {
+      "name": "Create request (seeker token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bloodGroup\": \"O+\",\n  \"hospitalName\": \"Sample Hospital\",\n  \"city\": \"Madurai\",\n  \"district\": \"Madurai\",\n  \"unitsRequested\": 2,\n  \"requiredDate\": \"2030-01-01\",\n  \"urgency\": \"Emergency\",\n  \"contactPhone\": \"9876543211\"\n}"
+        }
+      }
+    },
+    {
+      "name": "My requests",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/requests?mine=true"
+      }
+    },
+    {
+      "name": "Admin: approve request",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/requests/:id/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Active\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Matching donors",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/matching/donors?bloodGroup=O%2B&district=Madurai"
+      }
+    },
+    {
+      "name": "Record donation (donor token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/donations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hospitalName\": \"Sample Hospital\",\n  \"donationDate\": \"2026-01-10\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin: verify donation",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/donations/:id/verify",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"verified\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin dashboard",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/dashboard"
+      }
+    },
+    {
+      "name": "Analytics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/analytics/overview"
+      }
+    },
+    {
+      "name": "Forgot password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/forgot-password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"donor@test.com\"\n}"
+        }
+      }
+    }
+  ]
+}
